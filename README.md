@@ -83,6 +83,15 @@ The build script compiles the Swift source and creates a locally ad-hoc-signed a
 
 See [PANDUAN.md](PANDUAN.md) for the full Indonesian guide and troubleshooting steps.
 
+## Record a tutorial
+
+1. Start mirroring and choose **High** or **Compact** recording quality in Settings.
+2. Enable microphone narration if you want to record your voice alongside the iPhone audio.
+3. Press **⌘E** to start the three-second countdown. Press **⌘E** again to stop recording.
+4. Use **Show in Finder** to find the saved video in `~/Movies/USB Mirror`.
+
+Rotating the iPhone during recording starts a new video file. Allow the current recording to finish saving before quitting the app. For a full-resolution PNG screenshot, press **⌘S**. Screenshots are saved in `~/Pictures/USB Mirror`.
+
 ## Beyond OBS
 
 The **USB Mirror — iPhone** window is a regular macOS window, so apps that support window sharing should be able to show it in meetings, presentations, online classes, or other live platforms. Only mirroring and audio playback have been confirmed on a device; other apps have not been tested.

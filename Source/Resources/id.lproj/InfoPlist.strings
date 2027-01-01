@@ -5,6 +5,6 @@
 	<key>NSCameraUsageDescription</key>
 	<string>USB Mirror memerlukan izin kamera untuk menampilkan layar iPhone melalui USB.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>USB Mirror memerlukan izin mikrofon untuk memutar audio iPhone melalui USB.</string>
+	<string>USB Mirror memakai akses audio untuk memutar suara iPhone dan merekam narasi mikrofon saat Anda mengaktifkannya.</string>
 </dict>
 </plist>

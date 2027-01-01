@@ -2,7 +2,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 APP="$PWD/USB Mirror.app"
-[[ -d "$APP" ]] || ./build.command
+# Always test and rebuild so the installers never ship a stale app.
+TESTS=$(mktemp -d "${TMPDIR:-/tmp}/usbmirror-tests.XXXXXX")
+xcrun swiftc Source/MirrorGeometry.swift Source/Localization.swift Source/Snapshot.swift Source/Recording.swift Tests/main.swift -o "$TESTS/tests"
+"$TESTS/tests"
+rm -rf "$TESTS"
+./build.command
 codesign --verify --deep --strict "$APP"
 VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")
 STAGING=$(mktemp -d "${TMPDIR:-/tmp}/usbmirror-package.XXXXXX")
@@ -40,4 +45,8 @@ cat > "$STAGING/Distribution.xml" <<XML
 XML
 productbuild --distribution "$STAGING/Distribution.xml" --package-path "$STAGING" \
   "$PWD/dist/USB-Mirror-v${VERSION}-macOS-AppleSilicon.pkg"
-echo "Installer ready in $PWD/dist (unsigned; not notarized)."
+NAME="USB-Mirror-v${VERSION}-macOS-AppleSilicon"
+rm -f "dist/$NAME.zip"
+ditto -c -k --norsrc --noextattr --noqtn --keepParent "$APP" "dist/$NAME.zip"
+(cd dist && shasum -a 256 "$NAME.pkg" "$NAME.zip" > "USB-Mirror-v${VERSION}-SHA256.txt")
+echo "PKG, ZIP, and SHA256 ready in $PWD/dist (unsigned; not notarized)."

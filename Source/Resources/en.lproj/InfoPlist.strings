@@ -5,6 +5,6 @@
 	<key>NSCameraUsageDescription</key>
 	<string>USB Mirror needs camera access to display the screen of your USB-connected iPhone.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>USB Mirror needs microphone access to play audio from your USB-connected iPhone.</string>
+	<string>USB Mirror uses audio access to play your iPhone and to record your microphone narration when you turn it on.</string>
 </dict>
 </plist>

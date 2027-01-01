@@ -5,6 +5,6 @@
 	<key>NSCameraUsageDescription</key>
 	<string>USB接続したiPhoneの画面を表示するために、カメラへのアクセスが必要です。</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>USB接続したiPhoneの音声を再生するために、マイクへのアクセスが必要です。</string>
+	<string>USB Mirrorは、iPhoneの音声の再生と、オンにした場合のマイクのナレーション録音に音声アクセスを使用します。</string>
 </dict>
 </plist>

@@ -21,6 +21,9 @@ Aplikasi lokal untuk Mac Apple Silicon, macOS 14 atau lebih baru. Buka **USB Mir
 
 Petunjuk OBS: https://obsproject.com/kb/macos-desktop-audio-capture-guide
 
+## Aplikasi dan platform lain
+Jendela **USB Mirror — iPhone** adalah jendela macOS biasa, sehingga aplikasi yang mendukung berbagi jendela (rapat, presentasi, kelas online, atau platform live lain) seharusnya bisa menampilkannya. Aplikasi lain ini belum diuji.
+
 ## Jika belum terdeteksi
 - Pastikan kabel mendukung data, iPhone terbuka, dan sudah mempercayai Mac.
 - Tutup sesi QuickTime atau aplikasi lain yang sedang memakai iPhone.
@@ -29,7 +32,7 @@ Petunjuk OBS: https://obsproject.com/kb/macos-desktop-audio-capture-guide
 - Jika gambar muncul tanpa suara, sambungkan ulang perangkat dan mulai lagi. Audio harus diuji langsung pada perangkat.
 
 ## Batasan
-Ini versi awal dengan jalur tangkapan USB AVFoundation/CoreMediaIO dan pemutaran suara native macOS. Tidak merekam atau mengunggah apa pun. Tidak memasang driver, tidak menyediakan virtual camera, dan tidak mengontrol sentuhan iPhone dari Mac.
+Ini versi awal dengan jalur tangkapan USB AVFoundation/CoreMediaIO dan pemutaran suara native macOS. Merekam hanya saat Anda menekan Rekam, dan tidak mengunggah apa pun. Tidak memasang driver, tidak menyediakan virtual camera, dan tidak mengontrol sentuhan iPhone dari Mac.
 
 Tidak ada jaminan delay nol, frame rate tertentu, atau sinkronisasi sempurna. Delay dipengaruhi iPhone, kabel, tangkapan macOS, dan pengaturan OBS. Aplikasi ini tidak mengukur delay. Konten yang dilindungi dapat tidak tampil atau tidak bersuara.
 
@@ -60,6 +63,19 @@ Pergantian landscape dan portrait telah diuji langsung dan dikonfirmasi pengguna
 
 ## Installer PKG
 Unduh file `.pkg` dari GitHub Releases, tutup USB Mirror jika sedang berjalan, lalu buka installer dan ikuti langkahnya. Aplikasi dipasang di folder Applications. ZIP tetap tersedia sebagai alternatif. Installer belum menggunakan sertifikat Developer ID atau notarization Apple. Tidak ada layanan latar belakang atau updater otomatis yang ditambahkan.
+
+## Versi 1.3.0 — Tampilan baru dan fitur live
+- Tampilan kontrol bergaya iPhone dengan efek kaca (Liquid Glass di macOS 26).
+- Kontrol dibagi dua halaman: **Mirror** dan **Pengaturan**.
+- **Rekam** (⌘E) menyimpan video dan suara iPhone ke folder Film/USB Mirror, cocok untuk tutorial YouTube. Putaran manual tidak ikut terekam. Jika iPhone diputar saat merekam, rekaman otomatis berlanjut di file baru.
+- **Narasi mikrofon** merekam suara Anda bersama suara iPhone dalam satu trek. Pakai headphone agar suara speaker tidak masuk mikrofon.
+- Pilih kualitas **Tinggi** atau **Hemat**. Ada hitung mundur 3 detik, perlindungan disk penuh, dan tombol **Tampilkan di Finder**.
+- Tersedia indikator level suara, ikon menu bar, jendela tanpa bingkai, dan pemberitahuan versi baru dari GitHub.
+- **Screenshot** (⌘S) menyimpan gambar iPhone ke folder Gambar/USB Mirror.
+- **Selalu di atas** (⌘T) menahan jendela mirror di atas jendela lain.
+- **Mulai otomatis** memulai mirroring saat iPhone tersambung. Suara tetap mati di awal.
+- Mac dan layar tidak tidur selama mirroring.
+- Volume terakhir dan pengaturan rotasi otomatis disimpan. ⌘M suara, ⌘R putar.
 
 ## Laporan bug
 Klik **Laporkan bug** di aplikasi untuk membuka Telegram **@noutq**: https://t.me/noutq. Tuliskan versi USB Mirror, model perangkat, versi macOS/iOS, dan langkah terjadinya masalah. Tombol hanya membuka chat; pesan tidak dikirim otomatis.

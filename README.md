@@ -8,7 +8,7 @@
 
 # USB Mirror for Mac
 
-**Your iPhone screen and audio on your Mac. Ready for OBS.**
+**Your iPhone screen and audio on your Mac. For live streams, tutorials, and recordings.**
 
 [![Latest release](https://img.shields.io/github/v/release/rzfsaz/usb-mirror-mac)](https://github.com/rzfsaz/usb-mirror-mac/releases/latest)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-333333)
@@ -32,7 +32,15 @@ The interface supports Bahasa Indonesia, English, Japanese, and Simplified Chine
 - Compact warm-toned controls with an on-demand OBS guide.
 - Native AVFoundation video preview with preserved aspect ratio.
 - iPhone audio playback with a mute toggle and volume control.
-- Audio starts muted; the initial volume is 25%.
+- Audio starts muted; the initial volume is 25% and your last volume is remembered.
+- Liquid Glass controls on macOS 26, with a translucent fallback on macOS 14 and 15.
+- Record iPhone video and audio to Movies/USB Mirror (⌘E), for tutorials and other videos. Manual rotation is not included in the file. If the iPhone rotates while recording, recording continues in a new file.
+- Optional microphone narration merged into one audio track, high or compact (HEVC) quality, 3-second countdown, and low-disk protection.
+- Audio level meters, menu bar icon, frameless window, and Show in Finder.
+- Checks GitHub Releases once per launch to show when an update is available. Nothing is installed automatically.
+- Screenshot to Pictures/USB Mirror (⌘S), keep the mirror window on top (⌘T), mute (⌘M), and rotate (⌘R).
+- Optional automatic start when an iPhone connects.
+- Keeps the Mac and display awake while mirroring.
 - Connection status confirms receipt of the first video frame.
 - Stops a session if no video frame arrives within 12 seconds.
 
@@ -75,17 +83,26 @@ The build script compiles the Swift source and creates a locally ad-hoc-signed a
 
 See [PANDUAN.md](PANDUAN.md) for the full Indonesian guide and troubleshooting steps.
 
+## Beyond OBS
+
+The **USB Mirror — iPhone** window is a regular macOS window, so apps that support window sharing should be able to show it in meetings, presentations, online classes, or other live platforms. Only mirroring and audio playback have been confirmed on a device; other apps have not been tested.
+
 ## Validation and limitations
 
 Portrait/landscape switching was also confirmed on the connected iPhone after the 1.1 update.
 
 Screen mirroring and audio playback were confirmed with an iPhone 16 and an Apple Silicon Mac running macOS 26.2 using a direct USB-C connection. OBS capture and end-to-end latency have not been independently measured.
 
-This is an initial implementation. It does not guarantee zero latency or a specific frame rate, and does not provide remote touch control, a virtual camera, recording, or streaming. Protected content may not display or play audio. Other hardware and OS combinations require testing.
+This is an initial implementation. It does not guarantee zero latency or a specific frame rate, and does not provide remote touch control, a virtual camera, or built-in streaming. Protected content may not display or play audio. Other hardware and OS combinations require testing.
 
 ## Source layout
 
 - `Source/main.swift`: application, device discovery, capture session, preview, and controls.
+- `Source/Localization.swift`: languages and theme names.
+- `Source/MirrorGeometry.swift`: window sizing that preserves the video aspect ratio.
+- `Source/Snapshot.swift`: screenshot rotation and PNG saving.
+- `Source/Recording.swift`: narration mixing and version comparison.
+- `Tests/main.swift`: geometry, translation, and screenshot rotation checks.
 - `Source/Info.plist`: app metadata and capture permission descriptions.
 - `build.command`: local Apple Silicon build and signing script.
 
@@ -97,7 +114,7 @@ This is an initial implementation. It does not guarantee zero latency or a speci
 ## Geometry checks
 
 ```sh
-xcrun swiftc Source/MirrorGeometry.swift Source/Localization.swift Tests/main.swift -o /tmp/usbmirror-geometry-tests
+xcrun swiftc Source/MirrorGeometry.swift Source/Localization.swift Source/Snapshot.swift Source/Recording.swift Tests/main.swift -o /tmp/usbmirror-geometry-tests
 /tmp/usbmirror-geometry-tests
 ```
 
@@ -111,4 +128,4 @@ Feature ideas and improvements can be proposed through GitHub Issues or pull req
 
 ## Build the installer
 
-After building the app, run `./package.command`. It creates an Apple Silicon `.pkg` under `dist/`, checks for macOS 14 or later, and always installs to `/Applications/USB Mirror.app`. The installer does not add background services, startup items, or an automatic updater.
+Run `./package.command`. It runs the tests, rebuilds the app, and writes an Apple Silicon `.pkg`, `.zip`, and SHA256 checksum file to `dist/`. The installer requires macOS 14 or later and always installs to `/Applications/USB Mirror.app`. The installer does not add background services, startup items, or an automatic updater.
